@@ -33,7 +33,7 @@ describe('Weather stack with notifications', () => {
     })
     template.hasResourceProperties('AWS::Lambda::Function', {
       FunctionName: 'MyTestStack-updateSiteFunction',
-      Runtime: 'nodejs24.x',
+      Runtime: 'nodejs26.x',
       Architectures: ['arm64'],
     })
     template.hasResourceProperties('AWS::StepFunctions::StateMachine', {

@@ -697,11 +697,6 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
                     ],
                   },
                 },
-                "StringEquals": {
-                  "aws:SourceAccount": {
-                    "Ref": "AWS::AccountId",
-                  },
-                },
               },
               "Effect": "Allow",
               "Principal": {
@@ -960,7 +955,7 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
             "Arn",
           ],
         },
-        "Runtime": "nodejs24.x",
+        "Runtime": "nodejs26.x",
         "Timeout": 30,
         "TracingConfig": {
           "Mode": "Active",

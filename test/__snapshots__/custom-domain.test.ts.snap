@@ -10,6 +10,9 @@ exports[`Custom domain resources > Verify domain stack resources 1`] = `
       "aws-cn": {
         "zoneId": "Z3RFFRIM2A3IF5",
       },
+      "aws-eusc": {
+        "zoneId": "Z02010231DDS20FNRTLEC",
+      },
     },
   },
   "Parameters": {
@@ -225,6 +228,9 @@ exports[`Custom domain resources > Verify weather stack with custom domain no no
       },
       "aws-cn": {
         "zoneId": "Z3RFFRIM2A3IF5",
+      },
+      "aws-eusc": {
+        "zoneId": "Z02010231DDS20FNRTLEC",
       },
     },
   },
@@ -1040,11 +1046,6 @@ exports[`Custom domain resources > Verify weather stack with custom domain no no
                     ],
                   },
                 },
-                "StringEquals": {
-                  "aws:SourceAccount": {
-                    "Ref": "AWS::AccountId",
-                  },
-                },
               },
               "Effect": "Allow",
               "Principal": {
@@ -1279,7 +1280,7 @@ exports[`Custom domain resources > Verify weather stack with custom domain no no
             "Arn",
           ],
         },
-        "Runtime": "nodejs24.x",
+        "Runtime": "nodejs26.x",
         "Timeout": 30,
         "TracingConfig": {
           "Mode": "Active",
