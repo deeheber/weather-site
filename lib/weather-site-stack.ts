@@ -213,7 +213,7 @@ export class WeatherSiteStack extends Stack {
     const updateSiteFuncId = `${this.id}-updateSiteFunction`
     const updateSiteFunction = new NodejsFunction(this, updateSiteFuncId, {
       functionName: updateSiteFuncId,
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       entry: 'src/functions/update-site.ts',
       bundling: { sourceMap: true },
       loggingFormat: LoggingFormat.JSON,

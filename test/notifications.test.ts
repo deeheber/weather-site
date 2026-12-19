@@ -1,12 +1,11 @@
-import { App } from 'aws-cdk-lib'
 import { Template } from 'aws-cdk-lib/assertions'
 
 import { WeatherSiteStack } from '../lib/weather-site-stack'
-import { sanitizeAssetHashes } from './test-utils'
+import { createApp, sanitizeAssetHashes } from './test-utils'
 
 describe('Weather stack with notifications', () => {
   test('Verify weather stack resources with notifications', () => {
-    const app = new App()
+    const app = createApp()
     const stack = new WeatherSiteStack(app, 'MyTestStack', {
       alertEmail: 'test@example.com',
       locationName: 'Test Location',
@@ -33,7 +32,7 @@ describe('Weather stack with notifications', () => {
     })
     template.hasResourceProperties('AWS::Lambda::Function', {
       FunctionName: 'MyTestStack-updateSiteFunction',
-      Runtime: 'nodejs24.x',
+      Runtime: 'nodejs26.x',
       Architectures: ['arm64'],
     })
     template.hasResourceProperties('AWS::StepFunctions::StateMachine', {

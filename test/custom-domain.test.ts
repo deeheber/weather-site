@@ -1,13 +1,12 @@
-import { App } from 'aws-cdk-lib'
 import { Match, Template } from 'aws-cdk-lib/assertions'
 
 import { DomainStack } from '../lib/domain-stack'
 import { WeatherSiteStack } from '../lib/weather-site-stack'
-import { sanitizeAssetHashes } from './test-utils'
+import { createApp, sanitizeAssetHashes } from './test-utils'
 
 describe('Custom domain resources', () => {
   test('Verify domain stack resources', () => {
-    const app = new App()
+    const app = createApp()
     const domainName = 'mydomain.com'
 
     const domainStack = new DomainStack(app, 'TestDomainStack', {
@@ -39,7 +38,7 @@ describe('Custom domain resources', () => {
   })
 
   test('Verify weather stack with custom domain no notifications', () => {
-    const app = new App()
+    const app = createApp()
     const domainName = 'mydomain.com'
 
     const domainStack = new DomainStack(app, 'TestDomainStack', {
@@ -72,7 +71,7 @@ describe('Custom domain resources', () => {
 
     template.hasResourceProperties('AWS::Lambda::Function', {
       FunctionName: 'TestWeatherStack-updateSiteFunction',
-      Runtime: 'nodejs24.x',
+      Runtime: 'nodejs26.x',
       Architectures: ['arm64'],
     })
     template.hasResourceProperties('AWS::StepFunctions::StateMachine', {
