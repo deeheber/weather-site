@@ -42,11 +42,6 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
           },
         },
         "Handler": "index.handler",
-        "Layers": [
-          {
-            "Ref": "MyTestStackfileuploadAwsCliLayer5DC22463",
-          },
-        ],
         "LoggingConfig": {
           "LogGroup": {
             "Ref": "MyTestStackuploadAssetsLogGroupFD171DDB",
@@ -59,7 +54,7 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
             "Arn",
           ],
         },
-        "Runtime": "python3.13",
+        "Runtime": "nodejs24.x",
         "Timeout": 900,
       },
       "Type": "AWS::Lambda::Function",
@@ -101,8 +96,8 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
           "Statement": [
             {
               "Action": [
-                "s3:GetObject*",
                 "s3:GetBucket*",
+                "s3:GetObject*",
                 "s3:List*",
               ],
               "Effect": "Allow",
@@ -119,6 +114,7 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
                       {
                         "Fn::Sub": "cdk-hnb659fds-assets-\${AWS::AccountId}-\${AWS::Region}",
                       },
+                      "/*",
                     ],
                   ],
                 },
@@ -134,7 +130,6 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
                       {
                         "Fn::Sub": "cdk-hnb659fds-assets-\${AWS::AccountId}-\${AWS::Region}",
                       },
-                      "/*",
                     ],
                   ],
                 },
@@ -142,16 +137,16 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
             },
             {
               "Action": [
-                "s3:GetObject*",
-                "s3:GetBucket*",
-                "s3:List*",
+                "s3:Abort*",
                 "s3:DeleteObject*",
+                "s3:GetBucket*",
+                "s3:GetObject*",
+                "s3:List*",
                 "s3:PutObject",
                 "s3:PutObjectLegalHold",
                 "s3:PutObjectRetention",
                 "s3:PutObjectTagging",
                 "s3:PutObjectVersionTagging",
-                "s3:Abort*",
               ],
               "Effect": "Allow",
               "Resource": [
@@ -326,10 +321,10 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
           "Statement": [
             {
               "Action": [
-                "s3:PutBucketPolicy",
+                "s3:DeleteObject*",
                 "s3:GetBucket*",
                 "s3:List*",
-                "s3:DeleteObject*",
+                "s3:PutBucketPolicy",
               ],
               "Effect": "Allow",
               "Principal": {
@@ -490,18 +485,6 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
         },
       },
       "Type": "AWS::CloudFront::OriginAccessControl",
-    },
-    "MyTestStackfileuploadAwsCliLayer5DC22463": {
-      "Properties": {
-        "Content": {
-          "S3Bucket": {
-            "Fn::Sub": "cdk-hnb659fds-assets-\${AWS::AccountId}-\${AWS::Region}",
-          },
-          "S3Key": "[ASSET_HASH].zip",
-        },
-        "Description": "/opt/awscli/aws",
-      },
-      "Type": "AWS::Lambda::LayerVersion",
     },
     "MyTestStackfileuploadCustomResource50187127": {
       "DeletionPolicy": "Delete",
@@ -714,7 +697,10 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
         "PolicyDocument": {
           "Statement": [
             {
-              "Action": "ssm:getParameter",
+              "Action": [
+                "ssm:getParameter",
+                "ssm:putParameter",
+              ],
               "Effect": "Allow",
               "Resource": {
                 "Fn::Join": [
@@ -752,8 +738,8 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
             },
             {
               "Action": [
-                "secretsmanager:GetSecretValue",
                 "secretsmanager:DescribeSecret",
+                "secretsmanager:GetSecretValue",
               ],
               "Effect": "Allow",
               "Resource": {
@@ -800,33 +786,6 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
               ],
             },
             {
-              "Action": "ssm:putParameter",
-              "Effect": "Allow",
-              "Resource": {
-                "Fn::Join": [
-                  "",
-                  [
-                    "arn:",
-                    {
-                      "Ref": "AWS::Partition",
-                    },
-                    ":ssm:",
-                    {
-                      "Ref": "AWS::Region",
-                    },
-                    ":",
-                    {
-                      "Ref": "AWS::AccountId",
-                    },
-                    ":parameter/",
-                    {
-                      "Ref": "MyTestStackstatusparamD08CEFD4",
-                    },
-                  ],
-                ],
-              },
-            },
-            {
               "Action": "cloudfront:createInvalidation",
               "Effect": "Allow",
               "Resource": {
@@ -855,23 +814,17 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
             {
               "Action": [
                 "logs:CreateLogDelivery",
-                "logs:GetLogDelivery",
-                "logs:UpdateLogDelivery",
                 "logs:DeleteLogDelivery",
+                "logs:DescribeLogGroups",
+                "logs:DescribeResourcePolicies",
+                "logs:GetLogDelivery",
                 "logs:ListLogDeliveries",
                 "logs:PutResourcePolicy",
-                "logs:DescribeResourcePolicies",
-                "logs:DescribeLogGroups",
-              ],
-              "Effect": "Allow",
-              "Resource": "*",
-            },
-            {
-              "Action": [
-                "xray:PutTraceSegments",
-                "xray:PutTelemetryRecords",
+                "logs:UpdateLogDelivery",
                 "xray:GetSamplingRules",
                 "xray:GetSamplingTargets",
+                "xray:PutTelemetryRecords",
+                "xray:PutTraceSegments",
               ],
               "Effect": "Allow",
               "Resource": "*",
@@ -1000,21 +953,21 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
           "Statement": [
             {
               "Action": [
-                "xray:PutTraceSegments",
                 "xray:PutTelemetryRecords",
+                "xray:PutTraceSegments",
               ],
               "Effect": "Allow",
               "Resource": "*",
             },
             {
               "Action": [
+                "s3:Abort*",
                 "s3:DeleteObject*",
                 "s3:PutObject",
                 "s3:PutObjectLegalHold",
                 "s3:PutObjectRetention",
                 "s3:PutObjectTagging",
                 "s3:PutObjectVersionTagging",
-                "s3:Abort*",
               ],
               "Effect": "Allow",
               "Resource": [
