@@ -250,7 +250,7 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
             "Ref": "MyTestStacktopic278AF978",
           },
         ],
-        "AlarmDescription": "Alarm (MyTestStack-alarm) if the SUM of errors is greater than or equal to the threshold (2) for 1 evaluation period of 1 hour",
+        "AlarmDescription": "Alarm (MyTestStack-alarm) if the SUM of errors is greater than or equal to the threshold (2) in each of 2 consecutive 1 hour periods",
         "AlarmName": "MyTestStack-alarm",
         "ComparisonOperator": "GreaterThanOrEqualToThreshold",
         "Dimensions": [
@@ -261,7 +261,7 @@ exports[`Weather stack with notifications > Verify weather stack resources with 
             },
           },
         ],
-        "EvaluationPeriods": 1,
+        "EvaluationPeriods": 2,
         "MetricName": "ExecutionsFailed",
         "Namespace": "AWS/States",
         "Period": 3600,

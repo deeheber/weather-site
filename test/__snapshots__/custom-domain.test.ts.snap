@@ -548,7 +548,7 @@ exports[`Custom domain resources > Verify weather stack with custom domain no no
     "TestWeatherStackalarmC6A48337": {
       "Properties": {
         "ActionsEnabled": true,
-        "AlarmDescription": "Alarm (TestWeatherStack-alarm) if the SUM of errors is greater than or equal to the threshold (2) for 1 evaluation period of 1 hour",
+        "AlarmDescription": "Alarm (TestWeatherStack-alarm) if the SUM of errors is greater than or equal to the threshold (2) in each of 2 consecutive 1 hour periods",
         "AlarmName": "TestWeatherStack-alarm",
         "ComparisonOperator": "GreaterThanOrEqualToThreshold",
         "Dimensions": [
@@ -559,7 +559,7 @@ exports[`Custom domain resources > Verify weather stack with custom domain no no
             },
           },
         ],
-        "EvaluationPeriods": 1,
+        "EvaluationPeriods": 2,
         "MetricName": "ExecutionsFailed",
         "Namespace": "AWS/States",
         "Period": 3600,

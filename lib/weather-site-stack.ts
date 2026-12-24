@@ -394,7 +394,7 @@ export class WeatherSiteStack extends Stack {
   private createAlerts() {
     // Create Cloudwatch Alarm
     const threshold = 2
-    const evaluationPeriods = 1
+    const evaluationPeriods = 2
     const period = 1
     const metric = this.stepFunction.metricFailed({
       period: Duration.hours(period),
@@ -404,7 +404,7 @@ export class WeatherSiteStack extends Stack {
     const alarm = new Alarm(this, alarmName, {
       actionsEnabled: true,
       alarmName,
-      alarmDescription: `Alarm (${alarmName}) if the SUM of errors is greater than or equal to the threshold (${threshold}) for ${evaluationPeriods} evaluation period of ${period} hour`,
+      alarmDescription: `Alarm (${alarmName}) if the SUM of errors is greater than or equal to the threshold (${threshold}) in each of ${evaluationPeriods} consecutive ${period} hour periods`,
       metric,
       threshold,
       evaluationPeriods,
