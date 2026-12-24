@@ -2,6 +2,10 @@ body {
   color: white;
 }
 
+a {
+  color: inherit;
+}
+
 .supercontainer {
   display: flex;
   height: 100%;
@@ -15,7 +19,7 @@ body {
 }
 
 .title {
-  font-size: 100px;
+  font-size: min(100px, 14vw);
   font-weight: bold;
 }
 
@@ -30,6 +34,6 @@ body {
 }
 
 .footer > p {
-  font-size: 25px;
-  margin: 0;
+  font-size: clamp(16px, 5vw, 25px);
+  margin: 0 0 0.5em;
 }
